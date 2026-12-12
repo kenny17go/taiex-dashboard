@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-11",
+  "signal": 1,
+  "reason": "逆價差",
+  "model": "M0.0 baseline",
+  "checked_at": "2026-12-12T13:44:20.990213+08:00",
+  "status": "latest_available",
+  "validation": "provisional"
+}
