@@ -1,0 +1,76 @@
+{
+  "source": "FinMind",
+  "validation": "source_only",
+  "rows": [
+    {
+      "date": "2026-11-30",
+      "foreign_net": -109983,
+      "foreign_change": null,
+      "noninstitutional_ratio": -0.1577694271535527,
+      "validation": "source_only"
+    },
+    {
+      "date": "2026-12-01",
+      "foreign_net": -110584,
+      "foreign_change": -601,
+      "noninstitutional_ratio": -0.13710532516493873,
+      "validation": "source_only"
+    },
+    {
+      "date": "2026-12-02",
+      "foreign_net": -108075,
+      "foreign_change": 2509,
+      "noninstitutional_ratio": -0.20317023130322362,
+      "validation": "source_only"
+    },
+    {
+      "date": "2026-12-03",
+      "foreign_net": -106688,
+      "foreign_change": 1387,
+      "noninstitutional_ratio": -0.16703608979823814,
+      "validation": "source_only"
+    },
+    {
+      "date": "2026-12-04",
+      "foreign_net": -103586,
+      "foreign_change": 3102,
+      "noninstitutional_ratio": -0.1153320884082611,
+      "validation": "source_only"
+    },
+    {
+      "date": "2026-12-07",
+      "foreign_net": -96978,
+      "foreign_change": 6608,
+      "noninstitutional_ratio": -0.1498585203703195,
+      "validation": "source_only"
+    },
+    {
+      "date": "2026-12-08",
+      "foreign_net": -97085,
+      "foreign_change": -107,
+      "noninstitutional_ratio": -0.12045250392993488,
+      "validation": "source_only"
+    },
+    {
+      "date": "2026-12-09",
+      "foreign_net": -97463,
+      "foreign_change": -378,
+      "noninstitutional_ratio": -0.157462665658009,
+      "validation": "source_only"
+    },
+    {
+      "date": "2026-12-10",
+      "foreign_net": -100001,
+      "foreign_change": -2538,
+      "noninstitutional_ratio": -0.11162397803722811,
+      "validation": "source_only"
+    },
+    {
+      "date": "2026-12-11",
+      "foreign_net": -96653,
+      "foreign_change": 3348,
+      "noninstitutional_ratio": -0.09936131120767593,
+      "validation": "source_only"
+    }
+  ]
+}
