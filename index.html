@@ -31,7 +31,7 @@ nav a{padding:7px 11px;border-radius:9px;background:var(--card);color:var(--acce
 <div id="filters83"></div>
 <button type="submit">套用並儲存</button> <button type="button" id="reset83">恢復預設</button>
 <small id="notice83" role="status">只存在本機。僅用於每日訊號，歷史案例仍依基準。</small>
-</form></details><div id="snapshot"><div><small>期現價差</small><b id="basisNow">—</b></div><div><small>成交額／5 日均額</small><b id="volume">—</b></div><div><small>20 日波動率（日）</small><b id="volatility">—</b></div><div><small>可用因子</small><b id="coverage">—</b></div><div><small>放空門檻 · 0.4 倍</small><b id="cap84">—</b></div><div><small>年化波動 · 252 日</small><b id="annual84">—</b></div></div><small id="asChecked" style="float:right"></small><small id="stamp">載入中</small><div id="quickRisk"></div><small>歷史極值可能來自不同交易，非未來損益上限。</small></section><section id="analogues"><style>
+</form></details><div id="snapshot"><div><small>期現價差</small><b id="basisNow">—</b></div><div><small>成交額／5 日均額</small><b id="volume">—</b></div><div><small>20 日波動率（日）</small><b id="volatility">—</b></div><div><small>可用因子</small><b id="coverage">—</b></div><div><small>正價差放空門檻</small><b id="cap84">—</b><small id="rate85"></small><small>20 日波動率 × 0.4</small></div><div><small>年化波動 · 252 日</small><b id="annual84">—</b></div></div><small id="asChecked" style="float:right"></small><small id="stamp">載入中</small><div id="quickRisk"></div><small>歷史極值可能來自不同交易，非未來損益上限。</small></section><section id="analogues"><style>
 #autoMatch select{font-size:16px;margin-top:4px}
 #autoMatch .mHead{margin-bottom:10px;font-weight:600}
 #mInfo{margin:9px 0;color:var(--muted);font-size:14px}
@@ -105,7 +105,7 @@ function render(){
  $('quality').textContent='可用 '+(25-missing.length)+' / 25'+(missing.length?'　待補 '+missing.join('、'):'　完整');
 }
 const config83=[
- ['discount','逆價差做多門檻（點，填正數）',0,100000],
+ ['discount','逆價差做多門檻（預設低於 0 點，填 100 表示 ≤ −100 點）',0,100000],
  ['premium','正價差做空門檻（點，填正數）',0.01,100000],
  ['amount','放量門檻（五日均額倍數，預設 1）',0.01,100],
  ['retail','散戶多空比 ≤（%）',-100,100,8],
@@ -232,7 +232,9 @@ function sync(){if(today83)guide(today83);
  const vol=a.values[4],q=a.values[2];$('volume').textContent=q==null?'待補':(q*100).toFixed(2)+'% · '+(q>1?'放量':'縮量');
  $('volatility').textContent=vol==null?'待補':vol.toFixed(2)+'%';
  $('annual84').textContent=vol==null?'待補':(vol*Math.sqrt(252)).toFixed(2)+'%';
- $('cap84').textContent=vol==null?'待補':'+'+(vol*.4).toFixed(2)+'%';
+ const ready85=Number.isFinite(vol)&&a.date===d;
+ $('cap84').textContent=ready85&&Number.isFinite(window.points85)?'+'+window.points85.toFixed(2)+' 點':'待補';
+ $('rate85').textContent=ready85?'+'+(vol*.4).toFixed(2)+'%':'';
  window.history84?.(series,today83)
 }
 window.fillOverview=x=>{guide(x);
@@ -248,7 +250,7 @@ window.fillOverview=x=>{guide(x);
 };
 fetch('data/factors.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(x=>{
  if(x.version!==2||!x.series?.length||!x.series.every(r=>r.values.length===25&&r.asof.length===25))throw Error();
- window.report84=x.history;series=x.series;for(const a of [...series].reverse())choice.add(new Option(a.date,a.date));
+ window.points85=x.short_threshold_points;window.report84=x.history;series=x.series;for(const a of [...series].reverse())choice.add(new Option(a.date,a.date));
  choice.onchange=render;render();sync()
 }).catch(()=>{$('quality').textContent='因子資料暫時無法取得';$('stamp').textContent='因子尚未載入'})
 })();</script><section id="risk"><style>
