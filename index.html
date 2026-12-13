@@ -24,14 +24,14 @@ nav a{padding:7px 11px;border-radius:9px;background:var(--card);color:var(--acce
 @media(max-width:690px){body{padding:10px}section,#overview,.fold{padding:14px}#snapshot{grid-template-columns:1fr 1fr;gap:6px}#snapshot div{padding:9px}#snapshot b{font-size:16px}#latestDecision strong{display:block}#latestDecision{font-size:14px}.factorRow{font-size:14px}.factorRow .value{max-width:48%}nav a{padding:8px;font-size:13px}#theme{font-size:13px}.fold section{padding:7px}#autoMatch article{min-width:0}}
 #guide{font-size:14px;margin:12px 0}#guide div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;padding:9px 0;border-top:1px solid #ffffff38}#guide b{color:#87eee0}#factorList details{padding:11px 0;border-bottom:1px solid #8599aa50}#factorList summary span{display:block;font-size:14px;color:var(--muted);margin:3px 0 0 19px;font-weight:500}#factorList summary b{color:var(--accent)}#personal{margin:12px 0;padding:12px;background:#ffffff12;border-radius:12px;color:white}#personal summary,#personal label,#personal p{color:white;font-size:14px}#personal label{display:block;margin:10px 0}#personal input,#personal select{display:block;width:100%;font-size:16px;background:white;color:#123047;margin-top:4px}#modeState{color:#87eee0}#notice83{margin-top:10px}</style><body><header><button id="theme" style="float:right">深淺切換</button><h1>TAIEX Trading Lab</h1><small>台指期研究室 · 每日決策與歷史風險</small></header><nav><a href="#analogues">相似案例</a><a href="#factors">25 項因子</a><a href="#risk">歷史交易</a><a href="#chips">籌碼</a><a href="#lab" onclick="document.getElementById('lab').open=true">研究設定</a></nav><section id="overview"><h2>基準模型 · 盤後研究訊號</h2><div id="latestDecision">讀取中…</div><div id="guide"></div><details id="personal"><summary>自訂模型　<span id="modeState">使用預設</span></summary>
 <form id="personalForm">
-<p>留白沿用基準，逆價差填 0 也沿用基準。價差先判斷，未達門檻再看成交金額。空白的正價差門檻沿用基準波動率規則。</p>
+<p>留白沿用基準，逆價差填 0 也沿用基準。價差先判斷，未達門檻再看成交金額。要使用倍數，請將正價差固定點數留白。倍數按基準點數等比例換算，僅影響首頁自訂訊號。</p>
 <div id="fields83"></div>
-<label>縮量時<select id="quiet83"><option value="-1">偏空（預設）</option><option value="0">中立</option></select></label>
+<label>逆價差未達門檻時<select id="miss87"><option value="volume">續看成交額（預設）</option><option value="neutral">中立</option></select></label><label>縮量時<select id="quiet83"><option value="-1">偏空（預設）</option><option value="0">中立</option></select></label>
 <p>偏多附加條件需全部符合，未達改為中立。缺資料時暫不判斷。</p>
 <div id="filters83"></div>
 <button type="submit">套用並儲存</button> <button type="button" id="reset83">恢復預設</button>
 <small id="notice83" role="status">只存在本機。僅用於每日訊號，歷史案例仍依基準。</small>
-</form></details><div id="snapshot"><div><small>期現價差</small><b id="basisNow">—</b></div><div><small>成交額／5 日均額</small><b id="volume">—</b></div><div><small>20 日波動率（日）</small><b id="volatility">—</b></div><div><small>可用因子</small><b id="coverage">—</b></div><div><small>正價差放空門檻</small><b id="cap84">—</b><small id="rate85"></small><small>20 日波動率 × 0.4</small></div><div><small>年化波動 · 252 日</small><b id="annual84">—</b></div></div><small id="asChecked" style="float:right"></small><small id="stamp">載入中</small><div id="quickRisk"></div><small>歷史極值可能來自不同交易，非未來損益上限。</small></section><section id="analogues"><style>
+</form></details><div id="snapshot"><div><small>期現價差</small><b id="basisNow">—</b></div><div><small>成交額／5 日均額</small><b id="volume">—</b></div><div><small>20 日波動率（日）</small><b id="volatility">—</b></div><div><small>可用因子</small><b id="coverage">—</b></div><div><small>正價差放空門檻</small><b id="cap84">—</b><small id="rate85"></small><small>基準 · 20 日波動率 × 0.4</small><small id="custom87"></small><a style="color:#87eee0" href="#personal">調整自訂門檻</a></div><div><small>年化波動 · 252 日</small><b id="annual84">—</b></div></div><small id="asChecked" style="float:right"></small><small id="stamp">載入中</small><div id="quickRisk"></div><small>歷史極值可能來自不同交易，非未來損益上限。</small></section><section id="analogues"><style>
 #autoMatch select{font-size:16px;margin-top:4px}
 #autoMatch .mHead{margin-bottom:10px;font-weight:600}
 #mInfo{margin:9px 0;color:var(--muted);font-size:14px}
@@ -106,7 +106,8 @@ function render(){
 }
 const config83=[
  ['discount','逆價差做多門檻（預設低於 0 點，填 100 表示 ≤ −100 點）',0,100000],
- ['premium','正價差做空門檻（點，填正數）',0.01,100000],
+ ['multiple','正價差放空門檻（20 日波動率倍數，預設 0.4）',0.001,10],
+ ['premium','正價差放空門檻（固定點數，優先於倍數）',0.01,100000],
  ['amount','放量門檻（五日均額倍數，預設 1）',0.01,100],
  ['retail','散戶多空比 ≤（%）',-100,100,8],
  ['finance','融資日變化 ≤（億元）',-100000,100000,15],
@@ -117,17 +118,19 @@ const key83='taiex.rules.v1';
 let custom83={},today83;
 for(const [key,title,min,max,id] of config83){
  const label=node('label',title),input=document.createElement('input');
- Object.assign(input,{type:'number',id:'cfg'+key,min,max,step:key==='foreign'?'1':'any',placeholder:'不另設定'});
+ Object.assign(input,{type:'number',id:'cfg'+key,min,max,step:key==='foreign'?'1':'any',placeholder:key==='multiple'?'0.4':'不另設定'});
  label.append(input);$(id?'filters83':'fields83').append(label)
 }
 function restore83(){
  for(const [key] of config83)$('cfg'+key).value=custom83[key]??'';
+ $('miss87').value=custom83.neutral?'neutral':'volume';
  $('quiet83').value=custom83.quiet?'0':'-1';
  $('modeState').textContent=Object.keys(custom83).length?'已自訂':'使用預設'
 }
 try{
  const saved=JSON.parse(localStorage.getItem(key83)||'{}');
  for(const [k,,lo,hi] of config83)if(Number.isFinite(saved[k])&&saved[k]>=lo&&saved[k]<=hi)custom83[k]=saved[k];
+ if(saved.neutral===true)custom83.neutral=true;
  if(saved.quiet===true)custom83.quiet=true
 }catch{}
 restore83();
@@ -142,12 +145,19 @@ function save83(c){
 $('personalForm').onsubmit=e=>{
  e.preventDefault();const c={};
  for(const [k] of config83){
- const el=$('cfg'+k);if(el.value!==''&&!(k==='amount'&&el.valueAsNumber===1)&&!(k==='discount'&&el.valueAsNumber===0))c[k]=el.valueAsNumber
+ const el=$('cfg'+k);if(el.value!==''&&!(k==='multiple'&&el.valueAsNumber===0.4)&&!(k==='amount'&&el.valueAsNumber===1)&&!(k==='discount'&&el.valueAsNumber===0))c[k]=el.valueAsNumber
  }
+ if($('miss87').value==='neutral')c.neutral=true;
  if($('quiet83').value==='0')c.quiet=true;
  save83(c)
 };
 $('reset83').onclick=()=>save83({});
+function limit87(x){
+ const a=series.at(-1);
+ if(custom83.premium!=null)return custom83.premium;
+ if(a?.date!==x.date||!Number.isFinite(window.points85)||!Number.isFinite(a.values[4]))return null;
+ return +(window.points85*(custom83.multiple??.4)/.4).toFixed(2)
+}
 function evaluate83(x){
  const c=custom83,a=series.find(r=>r.date===x.date),v=a?.values;
  const unknown=[null,'訊號或同日因子不足，暫不比較'];
@@ -155,9 +165,11 @@ function evaluate83(x){
  const b=v[0],q=v[2];
  if(!Number.isFinite(b)||!Number.isFinite(q))return unknown;
  let d=x.signal,reason=x.reason;
- if(c.discount!=null||c.premium!=null||c.amount!=null||c.quiet){
- if(c.premium!=null?b>=c.premium:x.reason==='正價差'){d=-1;reason='正價差達標'}
+ if(c.multiple!=null||c.discount!=null||c.premium!=null||c.amount!=null||c.quiet){
+ if(b>0&&c.multiple!=null&&limit87(x)==null)return unknown;
+ if(c.premium!=null?b>=c.premium:c.multiple!=null?b>limit87(x):x.reason==='正價差'){d=-1;reason='正價差達標'}
  else if(c.discount!=null?b<=-c.discount:b<0){d=1;reason='逆價差達標'}
+ else if(b<0&&c.neutral){d=0;reason='逆價差未達門檻，觀望'}
  else{d=q>(c.amount??1)?1:c.quiet?0:-1;reason=(c.discount!=null&&b<0?'逆價差未達 '+c.discount+' 點，':'')+(d===1?'放量':'縮量'+(c.quiet?'觀望':''))}
  }
  if(d===1){
@@ -173,6 +185,9 @@ function evaluate83(x){
  return [d,reason]
 }
 function guide(x){today83=x;
+ const lim=limit87(x),c=custom83;
+ $('custom87').textContent=c.premium!=null?'自訂固定 +'+c.premium+' 點':c.multiple!=null?'自訂 × '+c.multiple+' · '+(lim==null?'待補':'+'+lim.toFixed(2)+' 點'):'';
+
  const s=x.signal;
  const box=$('guide');
  function row(title,d){
