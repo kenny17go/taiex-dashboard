@@ -22,7 +22,14 @@ nav a{padding:7px 11px;border-radius:9px;background:var(--card);color:var(--acce
 .fold>summary{cursor:pointer;font-size:18px;font-weight:650}
 #quality{color:var(--accent);font-weight:600}#factorDate{width:auto;margin-left:10px}
 @media(max-width:690px){body{padding:10px}section,#overview,.fold{padding:14px}#snapshot{grid-template-columns:1fr 1fr;gap:6px}#snapshot div{padding:9px}#snapshot b{font-size:16px}#latestDecision strong{display:block}#latestDecision{font-size:14px}.factorRow{font-size:14px}.factorRow .value{max-width:48%}nav a{padding:8px;font-size:13px}#theme{font-size:13px}.fold section{padding:7px}#autoMatch article{min-width:0}}
-#guide{font-size:14px;margin:12px 0}#guide div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;padding:9px 0;border-top:1px solid #ffffff38}#guide b{color:#87eee0}#guide [data-direction="short"] b{color:#ff939d}#guide [data-direction="neutral"] b{color:#ffda79}#guide [data-direction="unknown"] b{color:#bdd4e4}#factorList details{padding:11px 0;border-bottom:1px solid #8599aa50}#factorList summary span{display:block;font-size:14px;color:var(--muted);margin:3px 0 0 19px;font-weight:500}#factorList summary b{color:var(--accent)}#personal{margin:12px 0;padding:12px;background:#ffffff12;border-radius:12px;color:white}#personal summary,#personal label,#personal p{color:white;font-size:14px}#personal label{display:block;margin:10px 0}#personal input,#personal select{display:block;width:100%;font-size:16px;background:white;color:#123047;margin-top:4px}#modeState{color:#87eee0}#notice83{margin-top:10px}</style><body><header><button id="theme" style="float:right">深淺切換</button><h1>TAIEX Trading Lab</h1><small>台指期研究室 · 每日決策與歷史風險</small></header><nav><a href="#analogues">相似案例</a><a href="#factors">25 項因子</a><a href="#risk">歷史交易</a><a href="#chips">籌碼</a><a href="#lab" onclick="document.getElementById('lab').open=true">研究設定</a></nav><section id="overview"><h2>基準模型 · 盤後研究訊號</h2><div id="latestDecision">讀取中…</div><div id="guide"></div><details id="personal"><summary>自訂模型　<span id="modeState">使用預設</span></summary>
+#guide{font-size:14px;margin:12px 0}#guide div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;padding:9px 0;border-top:1px solid #ffffff38}#guide b{color:#87eee0}#guide [data-direction="short"] b{color:#ff939d}#guide [data-direction="neutral"] b{color:#ffda79}#guide [data-direction="unknown"] b{color:#bdd4e4}#factorList details{padding:11px 0;border-bottom:1px solid #8599aa50}#factorList summary span{display:block;font-size:14px;color:var(--muted);margin:3px 0 0 19px;font-weight:500}#factorList summary b{color:var(--fg)}
+#breadth93{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:0 0 10px}
+.tone93{display:inline-block;border-radius:8px;text-align:center;font-size:14px;line-height:1.65;padding:3px 0;font-weight:800;font-variant-numeric:tabular-nums}
+#factorList summary .tone93{float:right;padding:1px 10px}
+.tone93.up{background:#cff7ec;color:#00614f}.tone93.down{background:#ffe1e5;color:#a52036}.tone93.flat{background:#fff1c1;color:#775000}.tone93.na{background:#e1e7f0;color:#445167}
+.dark .tone93.up{background:#103f3e;color:#74edcf}.dark .tone93.down{background:#482639;color:#ffa4ae}.dark .tone93.flat{background:#42361e;color:#ffda79}.dark .tone93.na{background:#263751;color:#c6d3e7}
+.rule93{font-size:14px;line-height:1.6;margin:10px 0;color:var(--muted)}
+@media(max-width:355px){#breadth93{grid-template-columns:1fr 1fr}}#personal{margin:12px 0;padding:12px;background:#ffffff12;border-radius:12px;color:white}#personal summary,#personal label,#personal p{color:white;font-size:14px}#personal label{display:block;margin:10px 0}#personal input,#personal select{display:block;width:100%;font-size:16px;background:white;color:#123047;margin-top:4px}#modeState{color:#87eee0}#notice83{margin-top:10px}</style><body><header><button id="theme" style="float:right">深淺切換</button><h1>TAIEX Trading Lab</h1><small>台指期研究室 · 每日決策與歷史風險</small></header><nav><a href="#analogues">相似案例</a><a href="#factors">25 項因子</a><a href="#risk">歷史交易</a><a href="#chips">籌碼</a><a href="#lab" onclick="document.getElementById('lab').open=true">研究設定</a></nav><section id="overview"><h2>基準模型 · 盤後研究訊號</h2><div id="latestDecision">讀取中…</div><div id="guide"></div><details id="personal"><summary>自訂模型　<span id="modeState">使用預設</span></summary>
 <form id="personalForm">
 <p>留白沿用基準，逆價差填 0 也沿用基準。價差先判斷，未達門檻再看成交金額。要使用倍數，請將正價差固定點數留白。倍數按基準點數等比例換算，同步更新每日決策與模型績效。</p>
 <div id="fields83"></div>
@@ -73,7 +80,7 @@ el('mMore').innerHTML=(range.length?'<h3>相似案例套用停損後的出場損
  return '<p><b>'+(v?v.toLocaleString()+' 點停損 · 觸及 '+hits.filter(Boolean).length+' 筆':'不設停損')+'</b>最差 '+pts(Math.min(...profits))+'　最好 '+pts(Math.max(...profits))+'</p>'
  }).join('')+'<h3>最接近的 '+range.length+' 段行情</h3><small>同一持倉段只選一次。以下比較各自從相似日到反向出場的點數。</small><div class="scroll"><table><thead><tr><th>進場日</th><th>價差</th><th>浮虧</th><th>浮盈</th><th>出場損益</th></tr></thead><tbody>'+range.map(r=>'<tr>'+[r.date,r.basis,r.low[0],r.high[0],r.end].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><h3>相同持有期內的最大波動</h3><small>只計尚未提前反向出場的案例，未套停損。</small>'+[1,3,5,10].map(t=>{let q=range.map(r=>r.horizons[t]).filter(Boolean);return q.length?'<p>前 '+t+' 天（'+q.length+' 筆）　'+pts(Math.min(...q.map(x=>x[0][0])))+' ～ '+pts(Math.max(...q.map(x=>x[1][0])))+'</p>':''}).join(''):'')+
  '<small>歷史庫截至 2026/12/11。按同多空、同價差正負及點差排序。收盤進場，次一夜盤起算第 1 天。停損遇跳空依較差開盤價。續抱數字相對原進場，從觸發後下一時段算至出場，含最後收盤，不推測同時段高低順序。未扣成本，歷史案例不代表預測。</small>'
-}</script><section id="factors"><h2>25 項核心因子</h2><label>資料日期<select id="factorDate"></select></label><p id="quality">更新中</p><small>數值為研究觀察，尚未加權。美股顯示台股交易日前已收盤的資料。資料缺漏不列為中性。</small><p>11 組市場觀察 · 點選看數值與前日變化</p><div id="factorList"></div></section><script>(()=>{
+}</script><section id="factors"><h2>25 項核心因子</h2><label>資料日期<select id="factorDate"></select></label><p id="quality">更新中</p><small>數值為研究觀察，尚未加權。美股顯示台股交易日前已收盤的資料。資料缺漏不列為中性。</small><p>11 類方向彙整</p><div id="breadth93" aria-live="polite"></div><small>點選各類查看規則。方向分歧或持平列中立，缺資料列待補。僅統計類別，不投票決定每日訊號，規則尚未回測。</small><div id="factorList"></div></section><script>(()=>{
 const spec=[["期現貨價差","點","TWSE+FinMind"],["次月減近月價差","點","FinMind"],["成交金額/五日均額","倍","TWSE"],["價量方向","倍","TWSE"],["20日歷史波動率","%","FinMind"],["外資大台淨部位","口","FinMind"],["外資大台部位每日變化","口","FinMind"],["小台非三大法人多空比","%","FinMind"],["小台未平倉量變化","口","FinMind"],["外資現貨買賣超","元","TWSE BFI82U"],["投信現貨買賣超","元","TWSE BFI82U"],["外資五日累計買賣超","元","TWSE BFI82U"],["選擇權成交量PCR","%","TAIFEX pcRatio"],["選擇權未平倉PCR","%","TAIFEX pcRatio"],["融資金額餘額變化","仟元","TWSE MI_MARGN"],["融資餘額","仟元","TWSE MI_MARGN"],["全市場擔保維持率","%","TWSE BFIJ3U"],["MA5","點","TWSE"],["MA20","點","TWSE"],["MA60","點","TWSE"],["RSI14","指標值","TWSE"],["MACD柱","點","TWSE"],["費半報酬","%","FRED NASDAQSOX"],["Nasdaq報酬","%","FRED NASDAQCOM"],["VIX","點","FRED VIXCLS"]];
 const $=id=>document.getElementById(id);
 const choice=$('factorDate'),list=$('factorList');
@@ -293,6 +300,27 @@ function cluster(a){
  ['國際市場',[23,24],'費半 '+f(23)+' · Nasdaq '+f(24)],
  ['市場風險',[5,25],'波動率 '+f(5)+' · VIX '+f(25).split(' ')[0]]
  ];
+ const prev=series.find(x=>x.date===a.previous);
+ const agree=(...xs)=>xs.every(x=>x>0)?1:xs.every(x=>x<0)?-1:0;
+ const prior=a.priorRisk?.date===a.previous?a.priorRisk:null;
+ const volPrev=prev?.values[4]??prior?.vol,vixPrev=prev?.values[24]??prior?.vix;
+ const lastRate=prev?.values[16]??a.credit?.previous;
+ const basisReason=window.report84?.find(x=>x[0]===a.date)?.[1];
+ const rules={
+  1:[v(1)<0?1:v(1)===0?0:basisReason?Number(basisReason==='正價差')*-1:a.date===series.at(-1)?.date&&Number.isFinite(window.points85)?(v(1)>window.points85?-1:0):null,'沿用基準價差規則。逆價差偏多，正價差超過當日放空門檻偏空，其餘中立。近次月價差供參考。'],
+  3:[v(3)>1?Math.sign(v(4)):0,'成交額高於五日均額時，價漲偏多、價跌偏空。未放量或平盤為中立。'],
+  6:[agree(v(6),v(7),v(10),v(12)),'大台淨部位、淨額日變化、現貨當日與五日買賣超全正偏多，全負偏空。'],
+  8:[-Math.sign(v(8)),'反向觀察小台非法人部位。淨空偏多、淨多偏空，總未平倉變化供參考。非法人不全是散戶。'],
+  11:[Math.sign(v(11)),'投信現貨買超偏多、賣超偏空。'],
+  13:[agree(v(13)-100,v(14)-100),'研究假設採反向解讀。成交與未平倉 PCR 均高於 100% 偏多，均低於 100% 偏空。'],
+  15:[Number.isFinite(lastRate)?agree(-v(15),v(17)-lastRate):null,'融資減少且全市場擔保維持率上升偏多，融資增加且維持率下降偏空。餘額供參考。需前日維持率。'],
+  18:[agree(v(18)-v(19),v(19)-v(20)),'五日、二十日、六十日均線由高到低偏多，由低到高偏空。'],
+  21:[agree(v(21)-50,v(22)),'RSI 高於 50 且 MACD 柱為正偏多，RSI 低於 50 且柱為負偏空。'],
+  23:[agree(v(23),v(24)),'費半與 Nasdaq 同漲偏多，同跌偏空。'],
+  5:[[volPrev,vixPrev].every(Number.isFinite)?agree(volPrev-v(5),vixPrev-v(25)):null,'用風險變化觀察。20 日波動率和 VIX 較前筆交易日同降偏多、同升偏空。需兩日資料。'+([volPrev,vixPrev].every(Number.isFinite)?'前值 '+volPrev.toFixed(2)+'% ／ '+vixPrev.toFixed(2):'')]
+ };
+ const counts={'偏多':0,'偏空':0,'中立':0,'待補':0};
+ const colors={'偏多':'up','偏空':'down','中立':'flat','待補':'na'};
  const rows=[...list.querySelectorAll('.factorRow')];
 
  list.replaceChildren();
@@ -301,7 +329,11 @@ function cluster(a){
   section.dataset.title=title;section.open=false;
   const sub=node('span',txt);
   if(ids[0]===8){sub.textContent=sign(8,'淨多','淨空')+' '+f(8);const n=node('i','');n.id='mtxNet';n.style.fontStyle='normal';sub.append(n,' · '+sign(9,'總未平倉增','總未平倉減'))}
-  summary.append(node('b',title),sub);section.append(summary);
+  const [dir,rule]=rules[ids[0]];
+  const label=ids.some(i=>!Number.isFinite(v(i)))||!Number.isFinite(dir)?'待補':dir>0?'偏多':dir<0?'偏空':'中立';
+  counts[label]++;
+  summary.append(node('b',title),node('strong',label,'tone93 '+colors[label]),sub);
+  section.append(summary,node('p',rule,'rule93'));
   for(const i of ids)section.append(rows[i-1]);
   if(ids.includes(17)){
    section.append(node('small','上市＋上櫃，合併融資與融券。僅供觀察，不參與多空判斷。'));
@@ -312,6 +344,7 @@ function cluster(a){
   }
   list.append(section)
  }
+ $('breadth93').replaceChildren(...Object.entries(counts).map(([label,n])=>node('strong',label+' '+n,'tone93 '+colors[label])))
 }
 function sync(){if(today83)guide(today83);
  const a=series.at(-1);if(!a)return;
