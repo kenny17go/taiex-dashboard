@@ -24,13 +24,13 @@ nav a{padding:7px 11px;border-radius:9px;background:var(--card);color:var(--acce
 @media(max-width:690px){body{padding:10px}section,#overview,.fold{padding:14px}#snapshot{grid-template-columns:1fr 1fr;gap:6px}#snapshot div{padding:9px}#snapshot b{font-size:16px}#latestDecision strong{display:block}#latestDecision{font-size:14px}.factorRow{font-size:14px}.factorRow .value{max-width:48%}nav a{padding:8px;font-size:13px}#theme{font-size:13px}.fold section{padding:7px}#autoMatch article{min-width:0}}
 #guide{font-size:14px;margin:12px 0}#guide div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;padding:9px 0;border-top:1px solid #ffffff38}#guide b{color:#87eee0}#guide [data-direction="short"] b{color:#ff939d}#guide [data-direction="neutral"] b{color:#ffda79}#guide [data-direction="unknown"] b{color:#bdd4e4}#factorList details{padding:11px 0;border-bottom:1px solid #8599aa50}#factorList summary span{display:block;font-size:14px;color:var(--muted);margin:3px 0 0 19px;font-weight:500}#factorList summary b{color:var(--accent)}#personal{margin:12px 0;padding:12px;background:#ffffff12;border-radius:12px;color:white}#personal summary,#personal label,#personal p{color:white;font-size:14px}#personal label{display:block;margin:10px 0}#personal input,#personal select{display:block;width:100%;font-size:16px;background:white;color:#123047;margin-top:4px}#modeState{color:#87eee0}#notice83{margin-top:10px}</style><body><header><button id="theme" style="float:right">深淺切換</button><h1>TAIEX Trading Lab</h1><small>台指期研究室 · 每日決策與歷史風險</small></header><nav><a href="#analogues">相似案例</a><a href="#factors">25 項因子</a><a href="#risk">歷史交易</a><a href="#chips">籌碼</a><a href="#lab" onclick="document.getElementById('lab').open=true">研究設定</a></nav><section id="overview"><h2>基準模型 · 盤後研究訊號</h2><div id="latestDecision">讀取中…</div><div id="guide"></div><details id="personal"><summary>自訂模型　<span id="modeState">使用預設</span></summary>
 <form id="personalForm">
-<p>留白沿用基準，逆價差填 0 也沿用基準。價差先判斷，未達門檻再看成交金額。要使用倍數，請將正價差固定點數留白。倍數按基準點數等比例換算，僅影響首頁自訂訊號。</p>
+<p>留白沿用基準，逆價差填 0 也沿用基準。價差先判斷，未達門檻再看成交金額。要使用倍數，請將正價差固定點數留白。倍數按基準點數等比例換算，同步更新每日決策與模型績效。</p>
 <div id="fields83"></div>
 <label>逆價差未達門檻時<select id="miss87"><option value="volume">續看成交額（預設）</option><option value="neutral">中立</option></select></label><label>縮量時<select id="quiet83"><option value="-1">偏空（預設）</option><option value="0">中立</option></select></label>
 <p>偏多附加條件需全部符合，未達改為中立。缺資料時暫不判斷。</p>
 <div id="filters83"></div>
 <button type="submit">套用並儲存</button> <button type="button" id="reset83">恢復預設</button>
-<small id="notice83" role="status">只存在本機。僅用於每日訊號，歷史案例仍依基準。</small>
+<small id="notice83" role="status">只存在本機。套用於每日決策及績效比較，相似案例仍依基準。</small>
 </form></details><div id="snapshot"><div><small>期現價差</small><b id="basisNow">—</b><small id="discount88"></small></div><div><small>成交額／5 日均額</small><b id="volume">—</b></div><div><small>20 日波動率（日）</small><b id="volatility">—</b></div><div><small>可用因子</small><b id="coverage">—</b></div><div><small>正價差放空門檻</small><b id="cap84">—</b><small id="rate85"></small><small>基準 · 20 日波動率 × 0.4</small><small id="custom87"></small><a style="color:#87eee0" href="#personal">調整自訂門檻</a></div><div><small>年化波動 · 252 日</small><b id="annual84">—</b></div></div><small id="asChecked" style="float:right"></small><small id="stamp">載入中</small><div id="quickRisk"></div><small>歷史極值可能來自不同交易，非未來損益上限。</small></section><section id="analogues"><style>
 #autoMatch select{font-size:16px;margin-top:4px}
 #autoMatch .mHead{margin-bottom:10px;font-weight:600}
@@ -135,10 +135,10 @@ try{
 }catch{}
 restore83();
 function save83(c){
- custom83=c;restore83();
+ custom83=c;restore83();draw90();
  const active=Object.keys(c).length;
  try{if(active)localStorage.setItem(key83,JSON.stringify(c));else localStorage.removeItem(key83);
- $('notice83').textContent=active?'已儲存在本機 · 僅影響每日訊號':'已恢復基準模型'}
+ $('notice83').textContent=active?'已儲存在本機 · 每日決策與模型績效已套用':'已恢復基準模型'}
  catch{$('notice83').textContent='本機儲存失敗，僅本頁有效'}
  if(today83)guide(today83);location.hash='overview'
 }
@@ -158,16 +158,15 @@ function limit87(x){
  if(a?.date!==x.date||!Number.isFinite(window.points85)||!Number.isFinite(a.values[4]))return null;
  return +(window.points85*(custom83.multiple??.4)/.4).toFixed(2)
 }
-function evaluate83(x){
- const c=custom83,a=series.find(r=>r.date===x.date),v=a?.values;
+function evaluate83(x,c=custom83,v=series.find(r=>r.date===x.date)?.values,limit=limit87(x)){
  const unknown=[null,'訊號或同日因子不足，暫不比較'];
  if(!v||![1,-1].includes(x.signal)||!x.reason)return unknown;
  const b=v[0],q=v[2];
  if(!Number.isFinite(b)||!Number.isFinite(q))return unknown;
  let d=x.signal,reason=x.reason;
  if(c.multiple!=null||c.discount!=null||c.premium!=null||c.amount!=null||c.quiet){
- if(b>0&&c.multiple!=null&&limit87(x)==null)return unknown;
- if(c.premium!=null?b>=c.premium:c.multiple!=null?b>limit87(x):x.reason==='正價差'){d=-1;reason='正價差達標'}
+ if(b>0&&c.multiple!=null&&limit==null)return unknown;
+ if(c.premium!=null?b>=c.premium:c.multiple!=null?b>limit:x.reason==='正價差'){d=-1;reason='正價差達標'}
  else if(c.discount!=null?b<=-c.discount:b<0){d=1;reason='逆價差達標'}
  else if(b<0&&c.neutral){d=0;reason='逆價差未達門檻，觀望'}
  else{d=q>(c.amount??1)?1:c.quiet?0:-1;reason=(c.discount!=null&&b<0?'逆價差未達 '+c.discount+' 點，':'')+(d===1?'放量':'縮量'+(c.quiet?'觀望':''))}
@@ -184,6 +183,73 @@ function evaluate83(x){
  }
  return [d,reason]
 }
+let rows90;
+function stats90(c){
+ let t=null,closed=[],diff=0;
+ for(const [date,b,q,cap,high,retail,finance,pcr,foreign,step,roll,long,short] of rows90){
+ const base=high?-1:b<0||q>1?1:-1;
+ const values=[b,null,q];Object.assign(values,{6:foreign,7:retail,12:pcr,14:finance});
+ const [s]=evaluate83({date,signal:base,reason:high?'正價差':b<0?'逆價差':q>1?'放量':'縮量'},c,values,+(cap*(c.multiple??.4)/.4).toFixed(2));
+ if(s==null)throw Error('缺因子');
+ diff+=s!==base;
+ if(t&&s!==t.s){
+ t.net=t.p-t.cost;
+ closed.push(t);t=null;continue
+ }
+ if(!t&&s)t={date,s,p:0,cost:5,mae:0,days:0};
+ if(!t||step==null)continue;
+ function test(z,open,extra=0){
+ t.mae=Math.min(t.mae,t.p+z);
+ for(const k of [500,1000])if(t[k]==null&&t.p+z<=-k)t[k]=Math.min(-k,t.p+open)-t.cost-extra
+ }
+ for(const [z,open,k] of s===1?long:short)test(z,open,k*5*roll);
+ t.cost+=5*roll;
+ test(s*step,s*step);
+ t.p+=s*step;t.days++
+ }
+ const n=closed.length,sum=f=>closed.reduce((v,r)=>v+f(r),0);
+ let eq=0,peak=0,dd=0,years={};
+ for(const r of closed){
+ eq+=r.net;peak=Math.max(eq,peak);dd=Math.min(dd,eq-peak);
+ const y=r.date.slice(0,4);years[y]=(years[y]||0)+r.net
+ }
+ return {diff,n,wins:sum(r=>r.net>0),eq,dd,mae:Math.min(0,...closed.map(r=>r.mae)),days:sum(r=>r.days),stop5:sum(r=>r[500]??r.net),stop10:sum(r=>r[1000]??r.net),years,open:!!t}
+}
+function draw90(){
+ if(!rows90)return;
+ const a=stats90({}),b=stats90(custom83),c=custom83;
+ const settings=config83.filter(([k])=>c[k]!=null&&!(k==='multiple'&&c.premium!=null)).map(([k,title])=>({discount:'逆價差 ≤ −'+c[k]+' 點',premium:'正價差 ≥ +'+c[k]+' 點',multiple:'正價差 × '+c[k],amount:'放量 > '+c[k]+' 倍'}[k]||title+' '+c[k]));
+ if(c.quiet)settings.push('縮量中立');
+ if(c.neutral)settings.push('逆價差未達轉中立');
+ $('params90').textContent=settings.join('、')||'目前使用預設，兩欄相同';
+ $('diff90').textContent='共 '+rows90.length+' 個訊號日，方向不同 '+b.diff+' 天。期末未平倉 '+(a.open?'基準 1':'基準 0')+' 筆、自訂 '+Number(b.open)+' 筆。';
+ const fmt=n=>n.toLocaleString('zh-TW');
+ function table(id,list){
+ const el=$(id);el.replaceChildren();
+ for(const [name,f] of list){
+ const tr=document.createElement('tr');tr.append(node('th',name));
+ for(const r of [a,b]){
+ const v=f(r),cell=node('td',typeof v==='number'?fmt(v):v);
+ if(v<0)cell.className='loss84';tr.append(cell)
+ }
+ el.append(tr)
+ }
+ }
+ table('compare90',[['已平倉筆數',r=>r.n],['勝率',r=>r.n?(100*r.wins/r.n).toFixed(1)+'%':'—'],['累計淨利',r=>r.eq],['最大浮虧',r=>r.n?r.mae:'—'],['平倉最大回撤',r=>r.n?r.dd:'—'],['平均持有日',r=>r.n?(r.days/r.n).toFixed(1):'—'],['停損 500 淨利',r=>r.stop5],['停損 1,000 淨利',r=>r.stop10]]);
+ table('years90',Array.from({length:9},(_,i)=>[2018+i,r=>r.years[2018+i]??'—']))
+}
+function start90(){
+ if(!$('compare90'))return;
+ fetch('compare90.json').then(r=>r.json()).then(data=>{
+ if(data.length!==2074||data.at(-1)[0]!=='2026-12-10')throw Error();
+ rows90=data;
+ const a=stats90({});
+ if(a.n!==303||a.eq!==25642||a.stop5!==24485||a.stop10!==23644)throw Error();
+ draw90()
+ }).catch(()=>{rows90=null;$('params90').textContent='歷史資料載入或核對失敗，請重新整理。'})
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start90);else start90();
+
 function guide(x){today83=x;
  const lim=limit87(x),c=custom83;
  $('discount88').textContent=c.discount>0?'逆價差做多 · 自訂門檻 −'+c.discount+' 點':'';
@@ -305,7 +371,13 @@ fetch('data/factors.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();re
  }
  })
 }else c.textContent=fields.map(([label,key])=>{const x=r[key];return label+'：'+(x==null?'缺漏':x>0?'正值':x<0?'負值':'零')}).join(' ／ ')}sel.onchange=renderPos;renderPos()}catch(e){v.textContent='籌碼資料取得失敗'}})();
-</script><section id="returns84"><h2>基準模型 · 年度淨損益</h2><small>2018/06/06 – 2026/12/11　｜　462 筆已平倉交易<br>歷史回測，依訊號年度統計，單位為點</small><table><thead><tr><th>年度</th><th>不停損</th><th>500 點</th><th>1,000 點</th></tr></thead><tbody><tr><th>2018</th><td class="gain84">+223</td><td class="gain84">+785</td><td class="gain84">+285</td></tr><tr><th>2019</th><td class="gain84">+1,111</td><td class="gain84">+1,111</td><td class="gain84">+1,111</td></tr><tr><th>2020</th><td class="gain84">+2,218</td><td class="gain84">+729</td><td class="gain84">+416</td></tr><tr><th>2021</th><td class="gain84">+2,144</td><td class="gain84">+1,270</td><td class="gain84">+544</td></tr><tr><th>2022</th><td class="loss84">-1,111</td><td class="loss84">-799</td><td class="loss84">-2,427</td></tr><tr><th>2023</th><td class="loss84">-35</td><td class="loss84">-61</td><td class="loss84">-35</td></tr><tr><th>2024</th><td class="loss84">-730</td><td class="loss84">-2,393</td><td class="loss84">-3,529</td></tr><tr><th>2025</th><td class="gain84">+9,033</td><td class="gain84">+2,463</td><td class="gain84">+9,189</td></tr><tr><th>2026</th><td class="gain84">+21,842</td><td class="gain84">+34,733</td><td class="gain84">+28,557</td></tr><tr><th>合計</th><td class="gain84">+34,695</td><td class="gain84">+37,838</td><td class="gain84">+34,111</td></tr></tbody></table><p>500 點停損版的獲利集中於 2026 年。2018–2025 年累計 +3,105 點，同期不停損為 +12,853 點。</p><small>歷史模擬採訊號次日日盤開盤進出，每筆交易及每次換月各扣 5 點，停損含跳空。此表為固定回測，未套用自訂設定。</small></section>
+</script><section id="returns84"><h2>基準與自訂模型比較</h2>
+<small>2018/06/06 – 2026/12/11 · 固定歷史區間 · 不自動反手</small>
+<p id="params90">正在核對歷史資料…</p><a href="#personal" style="color:inherit">調整自訂模型</a>
+<table><thead><tr><th>單位 · 點</th><th>基準</th><th>自訂</th></tr></thead><tbody id="compare90"></tbody></table>
+<small id="diff90"></small>
+<details><summary>逐年淨利 · 按進場訊號年度</summary><table><thead><tr><th>單位 · 點</th><th>基準</th><th>自訂</th></tr></thead><tbody id="years90"></tbody></table></details>
+<details><summary>交易與停損算法</summary><p>收盤判斷，次交易日日盤開盤成交。中立或反向先平倉，當次不反手。每筆扣 5 點，每次換倉另扣 5 點。僅統計已平倉交易，首尾年度不完整。</p><p>前六列未停損。浮虧含夜盤、未扣成本，回撤按平倉後累計淨利計算。停損兩列沿用相同進場，首次觸及即出場，跳空採較差開盤價，原交易結束前不重進。未計額外滑價。假設因子在次日日盤前可得，未逐日核實公布時刻。歷史試算不代表未來績效。</p></details><hr><h2>舊版基準 · 反向換倉</h2><small>2018/06/06 – 2026/12/11　｜　462 筆已平倉交易<br>歷史回測，依訊號年度統計，單位為點</small><table><thead><tr><th>年度</th><th>不停損</th><th>500 點</th><th>1,000 點</th></tr></thead><tbody><tr><th>2018</th><td class="gain84">+223</td><td class="gain84">+785</td><td class="gain84">+285</td></tr><tr><th>2019</th><td class="gain84">+1,111</td><td class="gain84">+1,111</td><td class="gain84">+1,111</td></tr><tr><th>2020</th><td class="gain84">+2,218</td><td class="gain84">+729</td><td class="gain84">+416</td></tr><tr><th>2021</th><td class="gain84">+2,144</td><td class="gain84">+1,270</td><td class="gain84">+544</td></tr><tr><th>2022</th><td class="loss84">-1,111</td><td class="loss84">-799</td><td class="loss84">-2,427</td></tr><tr><th>2023</th><td class="loss84">-35</td><td class="loss84">-61</td><td class="loss84">-35</td></tr><tr><th>2024</th><td class="loss84">-730</td><td class="loss84">-2,393</td><td class="loss84">-3,529</td></tr><tr><th>2025</th><td class="gain84">+9,033</td><td class="gain84">+2,463</td><td class="gain84">+9,189</td></tr><tr><th>2026</th><td class="gain84">+21,842</td><td class="gain84">+34,733</td><td class="gain84">+28,557</td></tr><tr><th>合計</th><td class="gain84">+34,695</td><td class="gain84">+37,838</td><td class="gain84">+34,111</td></tr></tbody></table><p>500 點停損版的獲利集中於 2026 年。2018–2025 年累計 +3,105 點，同期不停損為 +12,853 點。</p><small>歷史模擬採訊號次日日盤開盤進出，每筆交易及每次換月各扣 5 點，停損含跳空。此表為固定回測，未套用自訂設定。</small></section>
 <section id="signals84"><h2>近期基準訊號</h2><small>依收盤資料重算 · 點數與停損路徑請看下方歷史交易</small><table><thead><tr><th>日期</th><th>方向</th><th>原因</th><th>變化</th></tr></thead><tbody id="signalRows84"></tbody></table><button id="expand84">展開近 30 筆</button></section>
 <style>
 [hidden]{display:none!important}body.dark{--bg:#060e1d;--card:#101d31;--fg:#edf5ff;--muted:#adbed4;--accent:#65e4c4}
