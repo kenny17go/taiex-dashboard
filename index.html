@@ -38,7 +38,7 @@ nav a{padding:7px 11px;border-radius:9px;background:var(--card);color:var(--acce
 <div id="filters83"></div>
 <button type="submit">套用並儲存</button> <button type="button" id="reset83">恢復預設</button>
 <small id="notice83" role="status">只存在本機。套用於每日決策及績效比較，相似案例仍依基準。</small>
-</form></details><div id="snapshot"><div><small>期現價差</small><b id="basisNow">—</b><small id="discount88"></small></div><div><small>成交額／5 日均額</small><b id="volume">—</b></div><div><small>20 日波動率（日）</small><b id="volatility">—</b></div><div><small>可用因子</small><b id="coverage">—</b></div><div id="chips96"><small>大小台籌碼研究</small><small>大台外資淨部位</small><strong id="tx96">待補</strong><small>外資每日淨部位變化</small><strong id="chg96">待補</strong><small>小台散戶多空比（估）</small><strong id="mtx96">待補</strong><small id="net96">（淨部位待補）</small></div><div id="finance95"><small>融資動向</small><b id="change95">待補</b><small>餘額 <span id="balance95">待補</span></small><small>全市場擔保維持率<br><span id="rate95">待補</span></small></div></div><small id="asChecked" style="float:right"></small><small id="stamp">載入中</small><div id="quickRisk"></div><small>歷史極值可能來自不同交易，非未來損益上限。</small></section><section id="analogues"><style>
+</form></details><div id="snapshot"><div><small>期現價差</small><b id="basisNow">—</b><small id="discount88"></small></div><div><small>成交額／5 日均額</small><b id="volume">—</b></div><div><small>20 日波動率（日）</small><b id="volatility">—</b></div><div><small>可用因子</small><b id="coverage">—</b></div><div id="chips96"><small>大小台籌碼研究</small><small>大台外資淨部位</small><strong><span id="tx96">待補</span><span id="chg96" title="較前一交易日增減">（待補）</span></strong><small>小台散戶多空比（估）</small><strong><span id="mtx96">待補</span><span id="net96" title="估計淨部位">（待補）</span></strong></div><div id="finance95"><small>融資動向</small><b id="change95">待補</b><small>餘額 <span id="balance95">待補</span></small><small>全市場擔保維持率<br><span id="rate95">待補</span></small></div></div><small id="asChecked" style="float:right"></small><small id="stamp">載入中</small><div id="quickRisk"></div><small>歷史極值可能來自不同交易，非未來損益上限。</small></section><section id="analogues"><style>
 #autoMatch select{font-size:16px;margin-top:4px}
 #autoMatch .mHead{margin-bottom:10px;font-weight:600}
 #mInfo{margin:9px 0;color:var(--muted);font-size:14px}
@@ -288,10 +288,10 @@ function chips96(){
  const d=$('snapshot').dataset.date;
  const a=series.find(x=>x.date===d),row=window.netRows?.find(x=>x.date===d);
  const net=row?.noninstitutional_net;
- $('tx96').textContent=fmt(a?.values[5],6);
- $('chg96').textContent=fmt(a?.values[6],7);
+ $('tx96').textContent=fmt(a?.values[5],6).replace(' 口','口');
+ $('chg96').textContent='（'+fmt(a?.values[6],7).replace(' 口','口')+'）';
  $('mtx96').textContent=Number.isFinite(a?.values[7])?a.values[7].toFixed(2)+'%':'待補';
- $('net96').textContent=Number.isFinite(net)?'（淨部位 '+net.toLocaleString('zh-TW')+' 口）':'（淨部位待補）'
+ $('net96').textContent=Number.isFinite(net)?'（'+net.toLocaleString('zh-TW')+'口）':'（待補）'
 }
 function showNet(){chips96();
  const el=$('mtxNet');if(!el)return;
@@ -445,7 +445,7 @@ nav#tabs84{position:sticky;top:0;z-index:20;background:var(--bg);padding:7px 0;d
 #overview h2{color:#a7ccda}#latestDecision strong{font-size:38px}#snapshot{grid-template-columns:repeat(3,1fr)}
 #snapshot div{background:#061326ae;border:1px solid #98bfdf33;padding:12px;border-radius:12px}
 #snapshot b{margin-top:6px;color:#fff;font-variant-numeric:tabular-nums}
-#chips96 strong,#chips96 small,#limits96>*{display:block}#chips96 strong{font-size:16px;line-height:1.4;color:#fff;font-variant-numeric:tabular-nums}#snapshot #chips96 small{font-size:13px;line-height:1.45}#snapshot #chips96 small:first-child{font-size:14px;font-weight:700;color:#8bd8ff}#limits96{padding:10px;background:#ffffff10;border-radius:10px}#snapshot div:nth-child(2) b{color:#ffda79}#snapshot div:nth-child(3) b,#snapshot div:nth-child(6) b{color:#8bd8ff}#finance95 span{white-space:nowrap;font-variant-numeric:tabular-nums}#finance95 small{display:block}#finance95 #rate95{color:#fff;font-weight:700}
+#chips96 strong,#chips96 small,#limits96>*{display:block}#chips96{container-type:inline-size}#chips96 strong span{display:inline-block;white-space:nowrap}#chips96 strong span+span{color:#c6dced;font-size:0.93em;font-weight:600}#chips96 strong+small{margin-top:6px}#chips96 strong{font-size:14px;font-size:clamp(13px,8.9cqi,16px);line-height:1.45;color:#fff;font-variant-numeric:tabular-nums}#snapshot #chips96 small{font-size:13px;line-height:1.45}#snapshot #chips96 small:first-child{font-size:14px;font-weight:700;color:#8bd8ff}#limits96{padding:10px;background:#ffffff10;border-radius:10px}#snapshot div:nth-child(2) b{color:#ffda79}#snapshot div:nth-child(3) b,#snapshot div:nth-child(6) b{color:#8bd8ff}#finance95 span{white-space:nowrap;font-variant-numeric:tabular-nums}#finance95 small{display:block}#finance95 #rate95{color:#fff;font-weight:700}
 #guide div{align-items:center}#guide span{font-size:16px;font-weight:700}#quickRisk{line-height:1.7;clear:both}#quickRisk div:nth-child(2){color:#ffa8a8}#quickRisk div:nth-child(3){color:#72edca}
 #returns84 table,#signals84 table{width:100%;border-collapse:collapse;font:600 14px system-ui;font-variant-numeric:tabular-nums;margin:14px 0}
 :is(#returns84,#signals84) :is(td,th){padding:11px 1px;text-align:right;border-bottom:1px solid #8198ae44}
