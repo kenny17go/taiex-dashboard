@@ -40,7 +40,7 @@ nav a{padding:7px 11px;border-radius:9px;background:var(--card);color:var(--acce
 <div id="filters83"></div>
 <button type="submit">套用並儲存</button> <button type="button" id="reset83">恢復預設</button>
 <small id="notice83" role="status">只存在本機。套用於每日決策及績效比較，相似案例仍依基準。</small>
-</form></details><div id="snapshot"><div><small>期現價差</small><b id="basisNow">—</b><small id="discount88"></small></div><div><small>成交額／5 日均額</small><b id="volume">—</b></div><div><small>20 日波動率（日）</small><b id="volatility">—</b></div><div><small>可用因子</small><b id="coverage">—</b><small>11 類方向彙整</small><span id="summary98" aria-live="polite">待補</span></div><div id="chips96"><small>大小台籌碼研究</small><small>大台外資淨部位</small><strong><span id="tx96">待補</span><span id="chg96" title="較前一交易日增減">（待補）</span></strong><small>小台散戶多空比（估）</small><strong><span id="mtx96">待補</span><span id="net96" title="估計淨部位">（待補）</span></strong></div><div id="finance95"><small>融資動向</small><b id="change95">待補</b><small>餘額 <span id="balance95">待補</span></small><small>全市場擔保維持率<br><span id="rate95">待補</span></small></div></div><small id="asChecked" style="float:right"></small><small id="stamp">載入中</small><div id="quickRisk"></div><small>歷史極值可能來自不同交易，非未來損益上限。</small></section><section id="analogues"><style>
+</form></details><div id="snapshot"><div><small>期現價差</small><b id="basisNow">—</b><small id="discount88"></small></div><div><small>成交額／5 日均額</small><b id="volume">—</b><small id="turnover99">成交額 待補</small></div><div><small>20 日波動率（日）</small><b id="volatility">—</b></div><div><small>可用因子</small><b id="coverage">—</b><small>11 類方向彙整</small><span id="summary98" aria-live="polite">待補</span></div><div id="chips96"><small>大小台籌碼研究</small><small>大台外資淨部位</small><strong><span id="tx96">待補</span><span id="chg96" title="較前一交易日增減">（待補）</span></strong><small>小台散戶多空比（估）</small><strong><span id="mtx96">待補</span><span id="net96" title="估計淨部位">（待補）</span></strong></div><div id="finance95"><small>融資動向</small><b id="change95">待補</b><small>餘額 <span id="balance95">待補</span></small><small>全市場擔保維持率<br><span id="rate95">待補</span></small></div></div><small id="asChecked" style="float:right"></small><small id="stamp">載入中</small><div id="quickRisk"></div><small>歷史極值可能來自不同交易，非未來損益上限。</small></section><section id="analogues"><style>
 #autoMatch select{font-size:16px;margin-top:4px}
 #autoMatch .mHead{margin-bottom:10px;font-weight:600}
 #mInfo{margin:9px 0;color:var(--muted);font-size:14px}
@@ -373,6 +373,7 @@ function sync(){chips96();if(today83)guide(today83);
  $('volatility').textContent=fmt(a.values[4],5);
  const vol=a.values[4],q=a.values[2];$('volume').textContent=q==null?'待補':(q*100).toFixed(2)+'% · '+(q>1?'放量':'縮量');
  $('volatility').textContent=vol==null?'待補':vol.toFixed(2)+'%';
+ $('turnover99').textContent=(!d||d===a.date)&&Number.isFinite(a.turnover_million)?'成交額 '+(a.turnover_million/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' 億元':'成交額 待補';
  for(const [id,k] of [['change95',15],['balance95',16],['rate95',17]]){
   $(id).textContent=d&&d!==a.date?'待更新':fmt(a.values[k-1],k)
  }
