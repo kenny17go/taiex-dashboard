@@ -32,13 +32,13 @@ nav a{padding:7px 11px;border-radius:9px;background:var(--card);color:var(--acce
 @media(max-width:355px){#breadth93{grid-template-columns:1fr 1fr}}#personal{margin:12px 0;padding:12px;background:#ffffff12;border-radius:12px;color:white}#personal summary,#personal label,#personal p{color:white;font-size:14px}#personal label{display:block;margin:10px 0}#personal input,#personal select{display:block;width:100%;font-size:16px;background:white;color:#123047;margin-top:4px}#modeState{color:#87eee0}#notice83{margin-top:10px}</style><body><header><button id="theme" style="float:right">深淺切換</button><h1>TAIEX Trading Lab</h1><small>台指期研究室 · 每日決策與歷史風險</small></header><nav><a href="#analogues">相似案例</a><a href="#factors">25 項因子</a><a href="#risk">歷史交易</a><a href="#chips">籌碼</a><a href="#lab" onclick="document.getElementById('lab').open=true">研究設定</a></nav><section id="overview"><h2>基準模型 · 盤後研究訊號</h2><div id="latestDecision">讀取中…</div><div id="guide"></div><details id="personal"><summary>自訂模型　<span id="modeState">使用預設</span></summary>
 <form id="personalForm">
 <p>留白沿用基準，逆價差填 0 也沿用基準。價差先判斷，未達門檻再看成交金額。要使用倍數，請將正價差固定點數留白。倍數按基準點數等比例換算，同步更新每日決策與模型績效。</p>
-<div id="fields83"></div>
+<div id="limits96"><small>正價差放空門檻</small><b id="cap84">—</b><small id="rate85"></small><small>基準 · 20 日波動率 × 0.4</small><small id="custom87"></small></div><div id="fields83"></div>
 <label>逆價差未達門檻時<select id="miss87"><option value="volume">續看成交額（預設）</option><option value="neutral">中立</option></select></label><label>縮量時<select id="quiet83"><option value="-1">偏空（預設）</option><option value="0">中立</option></select></label>
 <p>偏多附加條件需全部符合，未達改為中立。缺資料時暫不判斷。</p>
 <div id="filters83"></div>
 <button type="submit">套用並儲存</button> <button type="button" id="reset83">恢復預設</button>
 <small id="notice83" role="status">只存在本機。套用於每日決策及績效比較，相似案例仍依基準。</small>
-</form></details><div id="snapshot"><div><small>期現價差</small><b id="basisNow">—</b><small id="discount88"></small></div><div><small>成交額／5 日均額</small><b id="volume">—</b></div><div><small>20 日波動率（日）</small><b id="volatility">—</b></div><div><small>可用因子</small><b id="coverage">—</b></div><div><small>正價差放空門檻</small><b id="cap84">—</b><small id="rate85"></small><small>基準 · 20 日波動率 × 0.4</small><small id="custom87"></small><a style="color:#87eee0" href="#personal">調整自訂門檻</a></div><div id="finance95"><small>融資動向</small><b id="change95">待補</b><small>餘額 <span id="balance95">待補</span></small><small>全市場擔保維持率<br><span id="rate95">待補</span></small></div></div><small id="asChecked" style="float:right"></small><small id="stamp">載入中</small><div id="quickRisk"></div><small>歷史極值可能來自不同交易，非未來損益上限。</small></section><section id="analogues"><style>
+</form></details><div id="snapshot"><div><small>期現價差</small><b id="basisNow">—</b><small id="discount88"></small></div><div><small>成交額／5 日均額</small><b id="volume">—</b></div><div><small>20 日波動率（日）</small><b id="volatility">—</b></div><div><small>可用因子</small><b id="coverage">—</b></div><div id="chips96"><small>大小台籌碼研究</small><small>大台外資淨部位</small><strong id="tx96">待補</strong><small>外資每日淨部位變化</small><strong id="chg96">待補</strong><small>小台散戶多空比（估）</small><strong id="mtx96">待補</strong><small id="net96">（淨部位待補）</small></div><div id="finance95"><small>融資動向</small><b id="change95">待補</b><small>餘額 <span id="balance95">待補</span></small><small>全市場擔保維持率<br><span id="rate95">待補</span></small></div></div><small id="asChecked" style="float:right"></small><small id="stamp">載入中</small><div id="quickRisk"></div><small>歷史極值可能來自不同交易，非未來損益上限。</small></section><section id="analogues"><style>
 #autoMatch select{font-size:16px;margin-top:4px}
 #autoMatch .mHead{margin-bottom:10px;font-weight:600}
 #mInfo{margin:9px 0;color:var(--muted);font-size:14px}
@@ -284,7 +284,16 @@ function guide(x){today83=x;
  }
  box.append(node('small','平倉後不自動反手 · 未計個人停損'));
 }
-function showNet(){
+function chips96(){
+ const d=$('snapshot').dataset.date;
+ const a=series.find(x=>x.date===d),row=window.netRows?.find(x=>x.date===d);
+ const net=row?.noninstitutional_net;
+ $('tx96').textContent=fmt(a?.values[5],6);
+ $('chg96').textContent=fmt(a?.values[6],7);
+ $('mtx96').textContent=Number.isFinite(a?.values[7])?a.values[7].toFixed(2)+'%':'待補';
+ $('net96').textContent=Number.isFinite(net)?'（淨部位 '+net.toLocaleString('zh-TW')+' 口）':'（淨部位待補）'
+}
+function showNet(){chips96();
  const el=$('mtxNet');if(!el)return;
  const row=window.netRows?.find(x=>x.date===choice.value);
  el.textContent=Number.isFinite(row?.noninstitutional_net)?'（'+row.noninstitutional_net.toLocaleString('zh-TW')+' 口）':''
@@ -352,7 +361,7 @@ function cluster(a){
  }
  $('breadth93').replaceChildren(...Object.entries(counts).map(([label,n])=>node('strong',label+' '+n,'tone93 '+colors[label])))
 }
-function sync(){if(today83)guide(today83);
+function sync(){chips96();if(today83)guide(today83);
  const a=series.at(-1);if(!a)return;
  const d=$('snapshot').dataset.date;
  $('stamp').textContent='因子資料 '+a.date+(d&&d!==a.date?' · 與訊號日期不同':'');
@@ -436,7 +445,7 @@ nav#tabs84{position:sticky;top:0;z-index:20;background:var(--bg);padding:7px 0;d
 #overview h2{color:#a7ccda}#latestDecision strong{font-size:38px}#snapshot{grid-template-columns:repeat(3,1fr)}
 #snapshot div{background:#061326ae;border:1px solid #98bfdf33;padding:12px;border-radius:12px}
 #snapshot b{margin-top:6px;color:#fff;font-variant-numeric:tabular-nums}
-#snapshot div:nth-child(2) b,#snapshot div:nth-child(5) b{color:#ffda79}#snapshot div:nth-child(3) b,#snapshot div:nth-child(6) b{color:#8bd8ff}#finance95 span{white-space:nowrap;font-variant-numeric:tabular-nums}#finance95 small{display:block}#finance95 #rate95{color:#fff;font-weight:700}
+#chips96 strong,#chips96 small,#limits96>*{display:block}#chips96 strong{font-size:16px;line-height:1.4;color:#fff;font-variant-numeric:tabular-nums}#snapshot #chips96 small{font-size:13px;line-height:1.45}#snapshot #chips96 small:first-child{font-size:14px;font-weight:700;color:#8bd8ff}#limits96{padding:10px;background:#ffffff10;border-radius:10px}#snapshot div:nth-child(2) b{color:#ffda79}#snapshot div:nth-child(3) b,#snapshot div:nth-child(6) b{color:#8bd8ff}#finance95 span{white-space:nowrap;font-variant-numeric:tabular-nums}#finance95 small{display:block}#finance95 #rate95{color:#fff;font-weight:700}
 #guide div{align-items:center}#guide span{font-size:16px;font-weight:700}#quickRisk{line-height:1.7;clear:both}#quickRisk div:nth-child(2){color:#ffa8a8}#quickRisk div:nth-child(3){color:#72edca}
 #returns84 table,#signals84 table{width:100%;border-collapse:collapse;font:600 14px system-ui;font-variant-numeric:tabular-nums;margin:14px 0}
 :is(#returns84,#signals84) :is(td,th){padding:11px 1px;text-align:right;border-bottom:1px solid #8198ae44}
