@@ -23,6 +23,8 @@ nav a{padding:7px 11px;border-radius:9px;background:var(--card);color:var(--acce
 #quality{color:var(--accent);font-weight:600}#factorDate{width:auto;margin-left:10px}
 @media(max-width:690px){body{padding:10px}section,#overview,.fold{padding:14px}#snapshot{grid-template-columns:1fr 1fr;gap:6px}#snapshot div{padding:9px}#snapshot b{font-size:16px}#latestDecision strong{display:block}#latestDecision{font-size:14px}.factorRow{font-size:14px}.factorRow .value{max-width:48%}nav a{padding:8px;font-size:13px}#theme{font-size:13px}.fold section{padding:7px}#autoMatch article{min-width:0}}
 #guide{font-size:14px;margin:12px 0}#guide div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;padding:9px 0;border-top:1px solid #ffffff38}#guide b{color:#87eee0}#guide [data-direction="short"] b{color:#ff939d}#guide [data-direction="neutral"] b{color:#ffda79}#guide [data-direction="unknown"] b{color:#bdd4e4}#factorList details{padding:11px 0;border-bottom:1px solid #8599aa50}#factorList summary span{display:block;font-size:14px;color:var(--muted);margin:3px 0 0 19px;font-weight:500}#factorList summary b{color:var(--fg)}
+#summary98{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:5px}
+#summary98 .tone93{font-size:13px;line-height:1.4;white-space:nowrap;padding:3px 0}
 #breadth93{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:0 0 10px}
 .tone93{display:inline-block;border-radius:8px;text-align:center;font-size:14px;line-height:1.65;padding:3px 0;font-weight:800;font-variant-numeric:tabular-nums}
 #factorList summary .tone93{float:right;padding:1px 10px}
@@ -38,7 +40,7 @@ nav a{padding:7px 11px;border-radius:9px;background:var(--card);color:var(--acce
 <div id="filters83"></div>
 <button type="submit">套用並儲存</button> <button type="button" id="reset83">恢復預設</button>
 <small id="notice83" role="status">只存在本機。套用於每日決策及績效比較，相似案例仍依基準。</small>
-</form></details><div id="snapshot"><div><small>期現價差</small><b id="basisNow">—</b><small id="discount88"></small></div><div><small>成交額／5 日均額</small><b id="volume">—</b></div><div><small>20 日波動率（日）</small><b id="volatility">—</b></div><div><small>可用因子</small><b id="coverage">—</b></div><div id="chips96"><small>大小台籌碼研究</small><small>大台外資淨部位</small><strong><span id="tx96">待補</span><span id="chg96" title="較前一交易日增減">（待補）</span></strong><small>小台散戶多空比（估）</small><strong><span id="mtx96">待補</span><span id="net96" title="估計淨部位">（待補）</span></strong></div><div id="finance95"><small>融資動向</small><b id="change95">待補</b><small>餘額 <span id="balance95">待補</span></small><small>全市場擔保維持率<br><span id="rate95">待補</span></small></div></div><small id="asChecked" style="float:right"></small><small id="stamp">載入中</small><div id="quickRisk"></div><small>歷史極值可能來自不同交易，非未來損益上限。</small></section><section id="analogues"><style>
+</form></details><div id="snapshot"><div><small>期現價差</small><b id="basisNow">—</b><small id="discount88"></small></div><div><small>成交額／5 日均額</small><b id="volume">—</b></div><div><small>20 日波動率（日）</small><b id="volatility">—</b></div><div><small>可用因子</small><b id="coverage">—</b><small>11 類方向彙整</small><span id="summary98" aria-live="polite">待補</span></div><div id="chips96"><small>大小台籌碼研究</small><small>大台外資淨部位</small><strong><span id="tx96">待補</span><span id="chg96" title="較前一交易日增減">（待補）</span></strong><small>小台散戶多空比（估）</small><strong><span id="mtx96">待補</span><span id="net96" title="估計淨部位">（待補）</span></strong></div><div id="finance95"><small>融資動向</small><b id="change95">待補</b><small>餘額 <span id="balance95">待補</span></small><small>全市場擔保維持率<br><span id="rate95">待補</span></small></div></div><small id="asChecked" style="float:right"></small><small id="stamp">載入中</small><div id="quickRisk"></div><small>歷史極值可能來自不同交易，非未來損益上限。</small></section><section id="analogues"><style>
 #autoMatch select{font-size:16px;margin-top:4px}
 #autoMatch .mHead{margin-bottom:10px;font-weight:600}
 #mInfo{margin:9px 0;color:var(--muted);font-size:14px}
@@ -359,7 +361,9 @@ function cluster(a){
   }
   list.append(section)
  }
- $('breadth93').replaceChildren(...Object.entries(counts).map(([label,n])=>node('strong',label+' '+n,'tone93 '+colors[label])))
+ const badges=()=>Object.entries(counts).map(([label,n])=>node('strong',label+' '+n,'tone93 '+colors[label]));
+ $('breadth93').replaceChildren(...badges());
+ if(a.date===series.at(-1).date)$('summary98').replaceChildren(...badges());
 }
 function sync(){chips96();if(today83)guide(today83);
  const a=series.at(-1);if(!a)return;
